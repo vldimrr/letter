@@ -1,0 +1,385 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f4f9ff, #e4f1ff, #f8fbff);
+    font-family: 'DM Sans', sans-serif;
+    color: #526d89;
+    overflow-x: hidden;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+}
+
+.intro {
+    text-align: center;
+    animation: fadeIn 1.2s ease;
+    transition: 0.7s ease;
+}
+
+.small-text {
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 10px;
+    color: #829fbd;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 8vw, 65px);
+    font-weight: 500;
+    color: #527da8;
+}
+
+h1 span {
+    color: #91b9df;
+}
+
+.subtitle {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #819bb7;
+}
+
+.envelope-wrapper {
+    margin: 65px auto 45px;
+    width: 220px;
+    height: 145px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.envelope {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #a9cbed;
+    border-radius: 5px;
+    box-shadow: 0 15px 35px #739bc544;
+    transition: transform 0.4s ease;
+}
+
+.envelope-wrapper:hover .envelope {
+    transform: translateY(-8px);
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #9fc2e8;
+}
+
+.letter-preview {
+    position: absolute;
+    background: #fffdfb;
+    width: 85%;
+    height: 90%;
+    left: 7.5%;
+    top: -15%;
+    border-radius: 4px;
+    padding: 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    transition: 0.7s ease;
+    z-index: 1;
+    color: #526d89;
+}
+
+.mini-heart {
+    display: block;
+    margin-top: 15px;
+    color: #739bc5;
+    font-size: 25px;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: #a9cbed;
+    clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+    z-index: 3;
+}
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    background: #7fa9d3;
+    clip-path: polygon(0 0, 100% 0, 50% 65%);
+    transform-origin: top;
+    transition: transform 0.7s ease;
+    z-index: 4;
+}
+
+.heart-seal {
+    position: absolute;
+    top: 48%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 28px;
+    z-index: 5;
+    transition: 0.3s;
+}
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.envelope.open .letter-preview {
+    transform: translateY(-100px);
+    transition-delay: 0.4s;
+}
+
+.envelope.open .heart-seal {
+    opacity: 0;
+}
+
+button {
+    border: none;
+    background: #739bc5;
+    color: white;
+    padding: 15px 32px;
+    border-radius: 40px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px #739bc533;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background: #527da8;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px #527da855;
+}
+
+.hint {
+    margin-top: 22px;
+    font-size: 11px;
+    color: #91a9c2;
+}
+
+.letter {
+    display: none;
+    width: 100%;
+    max-width: 550px;
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.letter.show {
+    display: block;
+    animation: letterReveal 1s ease forwards;
+}
+
+.letter-paper {
+    background: #fffdfb;
+    padding: clamp(25px, 6vw, 55px);
+    border-radius: 5px;
+    box-shadow: 0 20px 70px #739bc526;
+    position: relative;
+}
+
+.letter-top,
+.letter-footer {
+    text-align: center;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #819fbd;
+}
+
+.letter-date {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 12px;
+    color: #91a9c2;
+    margin-top: 12px;
+    letter-spacing: 1px;
+}
+
+.letter h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 500;
+    margin: 45px 0 25px;
+    color: #527da8;
+}
+
+.letter-content {
+    font-size: 14px;
+    line-height: 2;
+    color: #61758a;
+}
+
+.letter-content p {
+    margin-bottom: 20px;
+}
+
+.last-line {
+    color: #527da8;
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-style: italic;
+}
+
+.signature {
+    margin-top: 40px;
+}
+
+.signature span {
+    font-size: 12px;
+    color: #819bb7;
+}
+
+.signature h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    color: #527da8;
+    margin-top: 8px;
+    font-style: italic;
+}
+
+.letter-footer {
+    margin-top: 50px;
+}
+
+.surprise-btn {
+    display: block;
+    margin: 30px auto;
+}
+
+.surprise {
+    text-align: center;
+    display: none;
+    padding: 30px 10px;
+    animation: fadeIn 1s ease;
+}
+
+.surprise.show {
+    display: block;
+}
+
+.surprise h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    font-size: 27px;
+    color: #527da8;
+}
+
+.surprise p {
+    font-size: 13px;
+    margin-top: 12px;
+    color: #61758a;
+}
+
+.big-heart {
+    display: block;
+    font-size: 45px;
+    color: #739bc5;
+    margin-top: 20px;
+    animation: heartbeat 1.5s infinite;
+}
+
+.floating-heart {
+    position: fixed;
+    bottom: -30px;
+    color: #91b9df;
+    pointer-events: none;
+    animation: floatUp linear forwards;
+    z-index: -1;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes letterReveal {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.made-by {
+    position: fixed;
+    bottom: 20px;
+    right: 25px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: #91a9c2;
+    opacity: 0;
+    animation: floatSignature 1.5s ease forwards;
+    animation-delay: 1s;
+    z-index: 10;
+}
+
+.made-by span {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: #527da8;
+}
+
+@keyframes floatSignature {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 0.9;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 500px) {
+    .letter-paper {
+        padding: 30px 23px;
+    }
+
+    .letter-content {
+        font-size: 13px;
+    }
+
+    .made-by {
+        bottom: 12px;
+        right: 15px;
+        font-size: 9px;
+    }
+}
